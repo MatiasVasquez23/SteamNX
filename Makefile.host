@@ -1,0 +1,15 @@
+CXX ?= g++
+CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -Werror
+.PHONY: all test clean
+all: build-host/simulate build-host/test_compat
+build-host:
+	mkdir -p $@
+build-host/simulate: tools/simulate.cpp core/compat.cpp core/compat.hpp | build-host
+	$(CXX) $(CXXFLAGS) tools/simulate.cpp core/compat.cpp -o $@
+build-host/test_compat: tests/test_compat.cpp core/compat.cpp core/compat.hpp | build-host
+	$(CXX) $(CXXFLAGS) tests/test_compat.cpp core/compat.cpp -o $@
+test: all
+	./build-host/test_compat
+	./build-host/simulate > build-host/simulation-report.txt
+clean:
+	rm -rf build-host
