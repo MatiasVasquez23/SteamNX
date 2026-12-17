@@ -3,10 +3,9 @@
 #include <cstring>
 #include <string>
 #include <vector>
-#include "compat.hpp"
-#include "autorun_bridge.hpp"
-#include "game_profiles.hpp"
-
+#include "../core/compat.hpp"
+#include "../core/autorun_bridge.hpp"
+#include "../core/game_profiles.hpp"
 // SteamNX 0.8.1: Integracion unificada por handoff con Autorun (wine-nx-runtime.nro)
 // Escanea drive_c, inspecciona cabeceras PE32/PE32+, aplica perfiles conocidos
 // (.wine-nx.txt / .args.txt sin sobrescribir cambios manuales) y muestra logs.
