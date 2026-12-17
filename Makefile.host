@@ -1,15 +1,21 @@
 CXX ?= g++
-CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -Werror
+CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -Werror -fno-rtti -fno-exceptions
 .PHONY: all test clean
-all: build-host/simulate build-host/test_compat
+all: build-host/simulate build-host/test_compat build-host/test_autorun_bridge build-host/test_game_profiles
 build-host:
 	mkdir -p $@
 build-host/simulate: tools/simulate.cpp core/compat.cpp core/compat.hpp | build-host
 	$(CXX) $(CXXFLAGS) tools/simulate.cpp core/compat.cpp -o $@
 build-host/test_compat: tests/test_compat.cpp core/compat.cpp core/compat.hpp | build-host
 	$(CXX) $(CXXFLAGS) tests/test_compat.cpp core/compat.cpp -o $@
+build-host/test_autorun_bridge: tests/test_autorun_bridge.cpp core/autorun_bridge.cpp core/autorun_bridge.hpp | build-host
+	$(CXX) $(CXXFLAGS) tests/test_autorun_bridge.cpp core/autorun_bridge.cpp -o $@
+build-host/test_game_profiles: tests/test_game_profiles.cpp core/game_profiles.cpp core/game_profiles.hpp core/autorun_bridge.cpp core/autorun_bridge.hpp core/compat.hpp | build-host
+	$(CXX) $(CXXFLAGS) tests/test_game_profiles.cpp core/game_profiles.cpp core/autorun_bridge.cpp -o $@
 test: all
 	./build-host/test_compat
+	./build-host/test_autorun_bridge
+	./build-host/test_game_profiles
 	./build-host/simulate > build-host/simulation-report.txt
 clean:
 	rm -rf build-host

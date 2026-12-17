@@ -6,8 +6,8 @@ PORTLIBS := $(DEVKITPRO)/portlibs/switch
 include $(DEVKITPRO)/libnx/switch_rules
 TARGET := steamnx
 BUILD := build
-SOURCES := src
-INCLUDES :=
+SOURCES := src core
+INCLUDES := core
 ARCH := -march=armv8-a+crc+crypto -mtune=cortex-a57 -fPIE
 CFLAGS := -g -Wall -O2 -ffunction-sections $(ARCH) $(DEFINES) -I$(LIBNX)/include -I$(PORTLIBS)/include
 CXXFLAGS := $(CFLAGS) -std=gnu++17 -fno-rtti -fno-exceptions
@@ -22,8 +22,8 @@ export VPATH := $(foreach dir,$(SOURCES),$(CURDIR)/$(dir))
 export DEPSDIR := $(CURDIR)/$(BUILD)
 CFILES := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c)))
 CPPFILES := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.cpp)))
-export OFILES := $(CPPFILES:.cpp=.o) $(CFILES:.c=.o)
-export INCLUDE := -I$(LIBNX)/include -I$(PORTLIBS)/include -I$(CURDIR)/$(BUILD)
+export OFILES := $(sort $(CPPFILES:.cpp=.o) $(CFILES:.c=.o))
+export INCLUDE := $(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) -I$(CURDIR)/$(BUILD)
 export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
 .PHONY: all clean
 all: $(BUILD)
