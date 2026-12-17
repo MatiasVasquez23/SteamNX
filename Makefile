@@ -9,7 +9,7 @@ BUILD := build
 SOURCES := src
 INCLUDES :=
 ARCH := -march=armv8-a+crc+crypto -mtune=cortex-a57 -fPIE
-CFLAGS := -g -Wall -O2 -ffunction-sections $(ARCH) $(DEFINES)
+CFLAGS := -g -Wall -O2 -ffunction-sections $(ARCH) $(DEFINES) -I$(LIBNX)/include -I$(PORTLIBS)/include
 CXXFLAGS := $(CFLAGS) -std=gnu++17 -fno-rtti -fno-exceptions
 ASFLAGS := -g $(ARCH)
 LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
@@ -23,7 +23,7 @@ export DEPSDIR := $(CURDIR)/$(BUILD)
 CFILES := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c)))
 CPPFILES := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.cpp)))
 export OFILES := $(CPPFILES:.cpp=.o) $(CFILES:.c=.o)
-export INCLUDE := $(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) -I$(CURDIR)/$(BUILD) -I$(LIBNX)/include -I$(PORTLIBS)/include
+export INCLUDE := -I$(LIBNX)/include -I$(PORTLIBS)/include -I$(CURDIR)/$(BUILD)
 export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
 .PHONY: all clean
 all: $(BUILD)
