@@ -37,5 +37,5 @@ DEPENDS := $(OFILES:.o=.d)
 -include $(DEPENDS)
 $(OUTPUT).nro: $(OUTPUT).elf
 $(OUTPUT).elf: $(OFILES)
-	$(LINK.o) $(OFILES) $(LIBPATHS) $(LIBS) -o $@
+	$(CXX) $(LDFLAGS) $(OFILES) $(LIBPATHS) $(LIBS) -o $@
 endif
