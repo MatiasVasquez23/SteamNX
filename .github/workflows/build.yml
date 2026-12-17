@@ -1,0 +1,25 @@
+name: Build SteamNX homebrew
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkita64:latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Compilar SteamNX
+        run: make
+
+      - name: Guardar aplicacion
+        uses: actions/upload-artifact@v4
+        with:
+          name: SteamNX-NRO
+          path: steamnx.nro
+          if-no-files-found: error
