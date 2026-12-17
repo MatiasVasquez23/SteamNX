@@ -1,6 +1,8 @@
 ifeq ($(strip $(DEVKITPRO)),)
 $(error DEVKITPRO is not set. Install devkitPro switch-dev)
 endif
+LIBNX := $(DEVKITPRO)/libnx
+PORTLIBS := $(DEVKITPRO)/portlibs/switch
 include $(DEVKITPRO)/libnx/switch_rules
 TARGET := steamnx
 BUILD := build
