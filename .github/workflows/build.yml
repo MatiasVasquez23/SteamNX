@@ -14,6 +14,14 @@ jobs:
       - name: Descargar codigo
         uses: actions/checkout@v4
 
+      - name: Verificar herramientas
+        run: |
+          echo "DEVKITPRO=$DEVKITPRO"
+          echo "LIBNX=$LIBNX"
+          echo "PORTLIBS=$PORTLIBS"
+          ls -la /opt/devkitpro/libnx/include/
+          find /opt/devkitpro -name switch.h
+
       - name: Compilar SteamNX
         run: make
 
